@@ -39,7 +39,7 @@ export default function ContactDetails() {
           <ContactIcon><path d="M7 3H4.5A1.5 1.5 0 0 0 3 4.6 17.5 17.5 0 0 0 19.4 21a1.5 1.5 0 0 0 1.6-1.5V17l-5-2-1.5 2a12 12 0 0 1-7.5-7.5L9 8 7 3Z" /></ContactIcon>
           {phoneNumber}
         </a>
-        <a href={phoneLink} aria-label="Позвонить в будни с 10 до 19 по Москве">
+        <a href={phoneLink}>
           <ContactIcon><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></ContactIcon>
           Звонки: пн–пт, 10:00–19:00 МСК
         </a>

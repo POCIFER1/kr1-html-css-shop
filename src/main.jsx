@@ -5,16 +5,19 @@ import Footer from './Footer';
 import OrderDialog from './OrderDialog';
 import { AboutPage, CatalogPage, ContactsPage, HomePage, ProductPage } from './pages';
 import { tools } from './products';
+import { logProductSummary } from './product-pricing';
 import drillLogo from '../images/brand-drill.svg';
 import '../css/style.css';
 
 const page = document.getElementById('root').dataset.page;
 const product = tools.find((item) => item.page === page + '.html');
 
+if (product || page === 'index') logProductSummary(product ?? tools[0]);
+
 function Brand() {
   return (
     <a className="brand" href="index.html">
-      <img className="brand__mark" src={drillLogo} alt="" width="36" height="36" />
+      <img className="brand__mark" src={drillLogo} alt="Золотистый силуэт дрели" width="36" height="36" />
       <span className="brand__text">
         <span>Золотая дрель</span>
         <span className="brand__tagline">Инструменты и техника для дома</span>
@@ -24,7 +27,6 @@ function Brand() {
 }
 
 function Header({ headerRef }) {
-  const current = product ? 'catalog' : page;
   const links = [
     ['index', 'Главная'], ['catalog', 'Каталог'], ['about', 'О нас'], ['contacts', 'Контакты'],
   ];
@@ -36,8 +38,9 @@ function Header({ headerRef }) {
         <Brand />
         <nav className="site-nav" aria-label="Основная навигация">
           {links.map(([id, label]) => (
-            <a className="site-nav__link" href={id + '.html'} key={id}
-              aria-current={current === id ? (product ? 'location' : 'page') : undefined}>{label}</a>
+            <a className={(product || page === 'vacuum-cleaners') && id === 'catalog'
+              ? 'site-nav__link site-nav__link--section' : 'site-nav__link'}
+              href={id + '.html'} key={id} aria-current={page === id ? 'page' : undefined}>{label}</a>
           ))}
         </nav>
         <div className="site-header__contacts">
@@ -96,6 +99,7 @@ function App() {
   const pages = {
     index: <HomePage onOrder={openOrder} />,
     catalog: <CatalogPage onOrder={openOrder} />,
+    'vacuum-cleaners': <CatalogPage onOrder={openOrder} initialCategory="cleaning" />,
     contacts: <ContactsPage onOrder={openOrder} />,
     about: <AboutPage />,
   };

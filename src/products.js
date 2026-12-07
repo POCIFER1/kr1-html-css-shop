@@ -1,12 +1,18 @@
 import grinderImage from '../images/angle-grinder.jpg';
+import grinderSmall from '../images/angle-grinder-360.jpg';
 import jigsawImage from '../images/jigsaw.jpg';
+import jigsawSmall from '../images/jigsaw-360.jpg';
 import trimmerImage from '../images/garden-trimmer.jpg';
+import trimmerSmall from '../images/garden-trimmer-360.jpg';
 import bitsImage from '../images/drill-bits.jpg';
+import bitsSmall from '../images/drill-bits-360.jpg';
 
 export const tools = [
   {
     page: "product.html",
+    acceptsOrders: true,
     name: "Дрель",
+    imageAlt: "Жёлтая аккумуляторная дрель с установленным сверлом",
     category: "power",
     image: "https://media.istockphoto.com/id/1169548847/ru/%D1%84%D0%BE%D1%82%D0%BE/%D0%B6%D0%B5%D0%BB%D1%82%D1%8B%D0%B9-%D0%B1%D0%B5%D1%81%D0%BF%D1%80%D0%BE%D0%B2%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9-%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BD%D0%BD%D0%BE%D0%B9-%D0%BE%D1%82%D0%B2%D0%B5%D1%80%D1%82%D0%BA%D0%B8-%D1%81%D0%B2%D0%B5%D1%80%D0%BB%D0%B8%D1%82%D1%8C-%D1%80%D1%83%D1%87%D0%BD%D0%BE%D0%B9-%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BC%D0%B5%D0%BD%D1%82-%D0%B8%D0%B7%D0%BE%D0%BB%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D1%85-%D0%B1%D0%B5%D0%BB%D1%8B%D0%B9.jpg?s=612x612&w=is&k=20&c=DPGDD1NXeDnv_kTtmiTWGEQvLBY9-UdxS_wVv22GhuI=",
     description: "Мощный инструмент для дома и ремонта.",
@@ -17,7 +23,9 @@ export const tools = [
   },
   {
     page: "screwdriver.html",
+    acceptsOrders: true,
     name: "Шуруповёрт",
+    imageAlt: "Бирюзовый аккумуляторный шуруповёрт с битой",
     category: "power",
     image: "https://media.istockphoto.com/id/926681604/ru/%D1%84%D0%BE%D1%82%D0%BE/%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F-%D0%BE%D1%82%D0%B2%D0%B5%D1%80%D1%82%D0%BA%D0%B0-%D0%B8%D0%B7%D0%BE%D0%BB%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B0-%D0%BD%D0%B0-%D0%B1%D0%B5%D0%BB%D0%BE%D0%BC-%D1%84%D0%BE%D0%BD%D0%B5.jpg?s=612x612&w=0&k=20&c=gP_P_5YoQEJgeh1knS-XA0ih1tMYr47GTqsppFHQLXY=",
     description: "Для сборки мебели и монтажных работ.",
@@ -28,7 +36,9 @@ export const tools = [
   },
   {
     page: "lawnmower.html",
+    acceptsOrders: true,
     name: "Газонокосилка",
+    imageAlt: "Красно-чёрная колёсная газонокосилка с травосборником",
     category: "garden",
     image: "https://media.istockphoto.com/id/171269002/ru/%D1%84%D0%BE%D1%82%D0%BE/%D0%B3%D0%B0%D0%B7%D0%BE%D0%BD%D0%BE%D0%BA%D0%BE%D1%81%D0%B8%D0%BB%D0%BA%D0%B0.jpg?s=612x612&w=is&k=20&c=M7o5ctBusw19-Oy3au2PeRp7Y1UEClGovOaDitjLARo=",
     description: "Для ухода за газоном и садовым участком.",
@@ -42,6 +52,7 @@ export const tools = [
 const vacuums = [
   {
     name: "Вертикальный пылесос",
+    imageAlt: "Беспроводной вертикальный пылесос с синей трубкой и плоской напольной насадкой",
     category: "cleaning",
     image: "https://media.istockphoto.com/id/2208194789/sv/foto/modern-wireless-handheld-vacuum-cleaner-isolated-on-white.jpg?s=1024x1024&w=is&k=20&c=kPM69lgcfC1ietMppVXBbDo44ZSRFEMDWXDg7lMsFGg=",
     description: "Лёгкий и удобный для ежедневной уборки.",
@@ -49,6 +60,7 @@ const vacuums = [
   },
   {
     name: "Робот-пылесос",
+    imageAlt: "Круглый чёрный робот-пылесос с панелью управления сверху",
     category: "cleaning",
     image: "https://media.istockphoto.com/id/2153345100/ru/%D1%84%D0%BE%D1%82%D0%BE/%D0%B4%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D0%B8%D0%B9-%D1%80%D0%BE%D0%B1%D0%BE%D1%82-%D0%BF%D1%8B%D0%BB%D0%B5%D1%81%D0%BE%D1%81-%D0%B8%D0%B7%D0%BE%D0%BB%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0-%D0%B1%D0%B5%D0%BB%D0%BE%D0%BC-%D1%84%D0%BE%D0%BD%D0%B5.jpg?b=1&s=612x612&w=0&k=20&c=q_t6JaP6J7IOTj4T3-XHyS9rHrv-XDuYAw-I9l2hxqk=",
     description: "Автоматическая уборка без лишних усилий.",
@@ -56,6 +68,7 @@ const vacuums = [
   },
   {
     name: "Компактный пылесос",
+    imageAlt: "Синий пылесос на колёсах с гибким шлангом",
     category: "cleaning",
     image: "https://media.istockphoto.com/id/637077872/sv/foto/vacuum-cleaner.jpg?s=612x612&w=0&k=20&c=C0-UZAt6mSzAhruTo4rcefsrvhA6ABUB8QNvw5m3dLA=",
     description: "Компактный корпус и высокая мощность.",
@@ -66,36 +79,40 @@ const vacuums = [
 const additions = [
   {
     name: "Угловая шлифмашина",
+    imageAlt: "Жёлто-чёрная угловая шлифмашина с диском и боковой рукояткой",
     category: "power",
     image: grinderImage,
+    smallImage: grinderSmall,
     description: "Для резки металла и зачистки поверхностей.",
     price: 8490
   },
   {
     name: "Аккумуляторный лобзик",
+    imageAlt: "Жёлто-чёрный аккумуляторный лобзик с металлической подошвой",
     category: "power",
     image: jigsawImage,
+    smallImage: jigsawSmall,
     description: "Для прямых и фигурных пропилов в дереве.",
     price: 6990
   },
   {
     name: "Садовый триммер",
+    imageAlt: "Садовый триммер с длинной штангой, кольцевой рукояткой и защитным кожухом",
     category: "garden",
     image: trimmerImage,
+    smallImage: trimmerSmall,
     description: "Для стрижки травы вдоль дорожек и ограждений.",
     price: 7490
   },
   {
     name: "Набор свёрл и бит",
+    imageAlt: "Открытый чёрный кейс с рядами свёрл и бит",
     category: "accessories",
     image: bitsImage,
+    smallImage: bitsSmall,
     description: "Оснастка для сверления и работы с крепежом.",
     price: 1890
   }
 ];
 
 export const products = [...tools, ...additions, ...vacuums];
-
-const priceFormatter = new Intl.NumberFormat('ru-RU');
-
-export const formatPrice = (price) => priceFormatter.format(price) + ' ₽';
