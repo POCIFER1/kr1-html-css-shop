@@ -4,7 +4,13 @@ import ProductCard, { ProductPrice } from './ProductCard';
 import { faq } from './home-content';
 import { address, mapWidget } from './contact-details';
 import { products, tools } from './products';
+import { calculateDiscount, formatPrice } from './product-pricing';
+import heroPhoto from '../images/golden-drill-hero.jpg';
+import heroSmall from '../images/golden-drill-hero-480.jpg';
+import heroMedium from '../images/golden-drill-hero-960.jpg';
 import workshopPhoto from '../images/workshop-hero.jpg';
+import workshopSmall from '../images/workshop-hero-480.jpg';
+import workshopMedium from '../images/workshop-hero-960.jpg';
 
 const categories = [
   { value: 'all', label: 'Все товары' },
@@ -45,11 +51,24 @@ function Breadcrumbs({ current, parent }) {
   );
 }
 
-function ProductGrid({ items, onOrder }) {
+function ProductGrid({ items, onOrder, heading = 'h3' }) {
   return (
     <div className="products-grid">
-      {items.map((product) => <ProductCard product={product} key={product.name} onOrder={onOrder} />)}
+      {items.map((product) => (
+        <ProductCard product={product} key={product.name} onOrder={onOrder} Heading={heading} />
+      ))}
     </div>
+  );
+}
+
+function ExternalEmbed({ className, label, title, src }) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <details className={`external-embed ${className}`} onToggle={(event) => setOpen(event.currentTarget.open)}>
+      <summary>{label}</summary>
+      {open && <iframe src={src} title={title} allowFullScreen />}
+    </details>
   );
 }
 
@@ -62,7 +81,12 @@ export function HomePage({ onOrder }) {
           <p>Для ремонта, мастерской и ухода за домом.</p>
           <a className="button button--primary" href="catalog.html">Смотреть каталог</a>
         </div>
-        <div className="hero__media" aria-hidden="true" />
+        <div className="hero__media">
+          <img src={heroPhoto} alt="Чёрно-жёлтая аккумуляторная дрель на тёмном верстаке"
+            width="1536" height="1024" fetchPriority="high"
+            srcSet={`${heroSmall} 480w, ${heroMedium} 960w, ${heroPhoto} 1536w`}
+            sizes="(max-width: 672px) calc(100vw - 2rem), (max-width: 1328px) max(33rem, calc(54vw - 1.62rem)), 43.2rem" />
+        </div>
       </section>
 
       <section className="container section category-section" id="advantages" aria-labelledby="categories-title">
@@ -89,30 +113,60 @@ export function HomePage({ onOrder }) {
             <p>Как выглядит сверление направляющих отверстий в дереве нашей дрелью.</p>
             <a className="text-link" href="https://www.youtube.com/watch?v=iXBxhqKhG6A">Открыть на YouTube</a>
           </div>
-          <iframe src="https://www.youtube-nocookie.com/embed/iXBxhqKhG6A" loading="lazy"
-            title="Демонстрация сверления дерева" allowFullScreen />
+          <ExternalEmbed className="drill-demo__embed" label="Загрузить видео"
+            src="https://www.youtube-nocookie.com/embed/iXBxhqKhG6A" title="Демонстрация сверления дерева" />
         </div>
       </section>
     </>
   );
 }
 
-function readFilters() {
+function readFilters(initialCategory) {
   const query = new URLSearchParams(window.location.search);
   return {
-    category: categories.find(({ value }) => value === query.get('category'))?.value ?? 'all',
+    category: categories.find(({ value }) => value === query.get('category'))?.value ?? initialCategory,
     maxPrice: query.get('max-price') ?? '',
   };
 }
 
-export function CatalogPage({ onOrder }) {
-  const [filters, setFilters] = useState(readFilters);
+function PriceComparison({ items }) {
+  return (
+    <details className="price-comparison">
+      <summary>Сравнить цены</summary>
+      <table className="price-comparison__table">
+        <caption className="visually-hidden">Цены товаров из текущей подборки</caption>
+        <thead>
+          <tr>
+            <th scope="col">Товар</th>
+            <th scope="col">Цена</th>
+            <th scope="col">Скидка</th>
+          </tr>
+        </thead>
+        <tbody>
+          {items.map((product) => {
+            const { amount } = calculateDiscount(product);
+            return (
+              <tr key={product.name}>
+                <th scope="row">{product.page ? <a href={product.page}>{product.name}</a> : product.name}</th>
+                <td>{formatPrice(product.price)}</td>
+                <td>{amount > 0 ? formatPrice(amount) : 'Нет'}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </details>
+  );
+}
+
+export function CatalogPage({ onOrder, initialCategory = 'all' }) {
+  const [filters, setFilters] = useState(() => readFilters(initialCategory));
   const [maxPrice, setMaxPrice] = useState(filters.maxPrice);
 
   function applyFilters(next) {
     setFilters(next);
     const url = new URL(window.location.href);
-    if (next.category === 'all') url.searchParams.delete('category');
+    if (next.category === initialCategory) url.searchParams.delete('category');
     else url.searchParams.set('category', next.category);
     if (next.maxPrice === '') url.searchParams.delete('max-price');
     else url.searchParams.set('max-price', next.maxPrice);
@@ -129,7 +183,8 @@ export function CatalogPage({ onOrder }) {
       <Breadcrumbs current="Каталог" />
       <h1>Каталог</h1>
       <div className="catalog-layout">
-        <div className="filters" role="group" aria-label="Фильтры каталога">
+        <fieldset className="filters">
+          <legend className="visually-hidden">Фильтры каталога</legend>
           <div className="category-filter">
             <label htmlFor="category">Категория</label>
             <select id="category" value={filters.category}
@@ -152,10 +207,13 @@ export function CatalogPage({ onOrder }) {
               applyFilters({ category: 'all', maxPrice: '' });
             }}>Сбросить фильтры</button>
           )}
-        </div>
+        </fieldset>
         <section className="catalog-results" aria-label="Товары">
           <p className="result-count" role="status">Товаров в подборке: {visible.length}</p>
-          {visible.length ? <ProductGrid items={visible} onOrder={onOrder} />
+          {visible.length ? <>
+            <PriceComparison items={visible} />
+            <ProductGrid items={visible} onOrder={onOrder} heading="h2" />
+          </>
             : <div className="empty-state"><h2>Товары не найдены</h2><p>Измените категорию или увеличьте максимальную цену.</p></div>}
         </section>
       </div>
@@ -195,7 +253,9 @@ export function AboutPage() {
           <a className="button button--primary" href="catalog.html">Смотреть каталог</a>
         </div>
         <img className="about-intro__image" src={workshopPhoto} width="1536" height="1024"
-          alt="Аккумуляторная дрель и свёрла на верстаке" />
+          srcSet={`${workshopSmall} 480w, ${workshopMedium} 960w, ${workshopPhoto} 1536w`}
+          sizes="(max-width: 672px) calc(100vw - 2rem), (max-width: 1328px) calc(55vw - 1.65rem), 44rem"
+          alt="Чёрно-оранжевая аккумуляторная дрель и свёрла на верстаке" />
       </section>
       <Reviews />
     </div>
@@ -208,7 +268,9 @@ export function ProductPage({ product, onOrder }) {
       <Breadcrumbs current={product.name} parent />
       <article className="product-detail">
         <h1>{product.name}</h1>
-        <div className="product-detail__media"><img src={product.image} alt={product.name} width="600" height="520" /></div>
+        <div className="product-detail__media">
+          <img crossOrigin="anonymous" src={product.image} alt={product.imageAlt} width="612" height="612" />
+        </div>
         <div className="product-detail__body">
           <p className="page-lead">{product.detailIntro}</p>
           <ProductPrice product={product} />
@@ -238,8 +300,8 @@ export function ContactsPage({ onOrder }) {
             </div>
           </div>
         </div>
-        <iframe className="location__map" src={mapWidget} loading="lazy" allowFullScreen
-          title={`Яндекс Карты — ${address}`} />
+        <ExternalEmbed className="location__map" label="Загрузить карту"
+          src={mapWidget} title={`Яндекс Карты — ${address}`} />
       </section>
       <section className="faq" id="faq" aria-labelledby="faq-title">
         <div className="faq__intro">

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { formatPrice } from './products';
+import { formatPrice } from './product-pricing';
 
 export default function OrderDialog({ order, onClose, onSuccess }) {
   const dialogRef = useRef(null);
@@ -36,7 +36,8 @@ export default function OrderDialog({ order, onClose, onSuccess }) {
       <p className="order-dialog__note">Форма проверяет данные в браузере. Онлайн-отправка пока недоступна.</p>
       {product && (
         <div className="order-dialog__product">
-          <img className="order-dialog__product-image" src={product.image} alt={product.name} />
+          <img className="order-dialog__product-image" crossOrigin="anonymous" src={product.smallImage ?? product.image}
+            alt={product.imageAlt} width="72" height="72" />
           <div className="order-dialog__product-info">
             <p className="order-dialog__product-label">Вы оформляете заявку на:</p>
             <h3 className="order-dialog__product-title">{product.name}</h3>
