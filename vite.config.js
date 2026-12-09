@@ -3,7 +3,7 @@ import { defineConfig } from 'vite';
 
 const pages = [
   'index', 'catalog', 'about', 'contacts', 'product', 'screwdriver', 'lawnmower', 'vacuum-cleaners',
-  'favorites', 'cart', 'account',
+  'favorites', 'cart', 'account', 'search',
 ];
 
 export default defineConfig({

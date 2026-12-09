@@ -30,6 +30,7 @@ export default function ProductCard({ product, onOrder, Heading }) {
     <article className="product-card">
       {product.page ? <a className="product-card__heading" href={product.page}>{heading}</a> : heading}
       <div className="product-card__body">
+        {product.brand && <span className="product-brand">{product.brand}</span>}
         <p>{product.description}</p>
         <ProductPrice product={product} />
         <ProductActions product={product} onOrder={onOrder} />

@@ -73,8 +73,8 @@ export default function OrderDialog({ order, profile, onClose, onSuccess }) {
           <label className="order-form__label" htmlFor="order-phone">Телефон</label>
           <input className="order-form__input" id="order-phone" name="phone" type="tel"
             inputMode="tel" autoComplete="tel" aria-describedby="order-phone-format"
-            placeholder="+7 (900) 000-00-00" pattern={String.raw`\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}`} required />
-          <small id="order-phone-format">Формат: +7 (900) 000-00-00</small>
+            placeholder="+7 (___) ___-__-__" pattern={String.raw`\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}`} required />
+          <small id="order-phone-format">Укажите номер в формате +7 (___) ___-__-__.</small>
         </div>
 
         <div className="order-form__field">

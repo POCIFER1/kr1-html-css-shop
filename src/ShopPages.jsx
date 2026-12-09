@@ -54,7 +54,7 @@ export function CartPage({ onCartOrder }) {
             {items.map(({ product, quantity }) => (
               <li className="shop-cart__row" key={product.id}>
                 <img crossOrigin="anonymous" src={product.smallImage ?? product.image}
-                  alt="" width="80" height="80" loading="lazy" />
+                  alt={product.imageAlt} width="80" height="80" loading="lazy" />
                 <div className="shop-cart__item">
                   <h2>{product.page ? <a href={product.page}>{product.name}</a> : product.name}</h2>
                   <p>{formatPrice(product.price)} за шт.</p>
