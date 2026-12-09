@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { formatPrice } from './product-pricing';
 
-export default function OrderDialog({ order, onClose, onSuccess }) {
+export default function OrderDialog({ order, profile, onClose, onSuccess }) {
   const dialogRef = useRef(null);
   const product = order.product;
 
@@ -45,19 +45,28 @@ export default function OrderDialog({ order, onClose, onSuccess }) {
           </div>
         </div>
       )}
+      {order.items && (
+        <div className="shop-order-summary">
+          <h3>Товары из корзины</h3>
+          <ul>{order.items.map(({ product: item, quantity }) => (
+            <li key={item.id}><span>{item.name} × {quantity}</span><strong>{formatPrice(item.price * quantity)}</strong></li>
+          ))}</ul>
+          <p>Итого <strong>{formatPrice(order.total)}</strong></p>
+        </div>
+      )}
 
       <form className="order-form" noValidate onSubmit={submitOrder} onChange={clearValidField}>
         {product && <input name="selected-product" type="hidden" value={product.name} />}
         <div className="order-form__field">
           <label className="order-form__label" htmlFor="order-name">Имя</label>
           <input className="order-form__input" id="order-name" name="name" type="text"
-            placeholder="Введите ваше имя" minLength={2} autoComplete="given-name" required />
+            placeholder="Введите ваше имя" minLength={2} autoComplete="given-name" defaultValue={profile.name} required />
         </div>
 
         <div className="order-form__field">
           <label className="order-form__label" htmlFor="order-email">E-mail</label>
           <input className="order-form__input" id="order-email" name="email" type="email"
-            placeholder="example@mail.ru" autoComplete="email" required />
+            placeholder="example@mail.ru" autoComplete="email" defaultValue={profile.email} required />
         </div>
 
         <div className="order-form__field">
@@ -75,7 +84,7 @@ export default function OrderDialog({ order, onClose, onSuccess }) {
 
         <div className="order-form__field">
           <label className="order-form__label" htmlFor="order-topic">Тема заявки</label>
-          <select className="order-form__select" id="order-topic" name="topic" required>
+          <select className="order-form__select" id="order-topic" name="topic" defaultValue={order.items ? 'product' : ''} required>
             <option value="">Выберите тему</option>
             <option value="product">Заказ товара</option>
             <option value="consultation">Консультация</option>

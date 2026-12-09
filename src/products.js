@@ -11,6 +11,7 @@ export const tools = [
   {
     page: "product.html",
     acceptsOrders: true,
+    id: "drill",
     name: "Дрель",
     imageAlt: "Жёлтая аккумуляторная дрель с установленным сверлом",
     category: "power",
@@ -24,6 +25,7 @@ export const tools = [
   {
     page: "screwdriver.html",
     acceptsOrders: true,
+    id: "screwdriver",
     name: "Шуруповёрт",
     imageAlt: "Бирюзовый аккумуляторный шуруповёрт с битой",
     category: "power",
@@ -37,6 +39,7 @@ export const tools = [
   {
     page: "lawnmower.html",
     acceptsOrders: true,
+    id: "lawnmower",
     name: "Газонокосилка",
     imageAlt: "Красно-чёрная колёсная газонокосилка с травосборником",
     category: "garden",
@@ -51,6 +54,7 @@ export const tools = [
 
 const vacuums = [
   {
+    id: "upright-vacuum",
     name: "Вертикальный пылесос",
     imageAlt: "Беспроводной вертикальный пылесос с синей трубкой и плоской напольной насадкой",
     category: "cleaning",
@@ -59,6 +63,7 @@ const vacuums = [
     price: 7990
   },
   {
+    id: "robot-vacuum",
     name: "Робот-пылесос",
     imageAlt: "Круглый чёрный робот-пылесос с панелью управления сверху",
     category: "cleaning",
@@ -67,6 +72,7 @@ const vacuums = [
     price: 12990
   },
   {
+    id: "compact-vacuum",
     name: "Компактный пылесос",
     imageAlt: "Синий пылесос на колёсах с гибким шлангом",
     category: "cleaning",
@@ -78,6 +84,7 @@ const vacuums = [
 
 const additions = [
   {
+    id: "angle-grinder",
     name: "Угловая шлифмашина",
     imageAlt: "Жёлто-чёрная угловая шлифмашина с диском и боковой рукояткой",
     category: "power",
@@ -87,6 +94,7 @@ const additions = [
     price: 8490
   },
   {
+    id: "jigsaw",
     name: "Аккумуляторный лобзик",
     imageAlt: "Жёлто-чёрный аккумуляторный лобзик с металлической подошвой",
     category: "power",
@@ -96,6 +104,7 @@ const additions = [
     price: 6990
   },
   {
+    id: "garden-trimmer",
     name: "Садовый триммер",
     imageAlt: "Садовый триммер с длинной штангой, кольцевой рукояткой и защитным кожухом",
     category: "garden",
@@ -105,6 +114,7 @@ const additions = [
     price: 7490
   },
   {
+    id: "drill-bits",
     name: "Набор свёрл и бит",
     imageAlt: "Открытый чёрный кейс с рядами свёрл и бит",
     category: "accessories",
