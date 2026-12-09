@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import ContactDetails from './ContactDetails';
 import ProductCard, { ProductPrice } from './ProductCard';
+import ProductActions from './ProductActions';
 import { faq } from './home-content';
 import { address, mapWidget } from './contact-details';
 import { products, tools } from './products';
@@ -55,7 +56,7 @@ function ProductGrid({ items, onOrder, heading = 'h3' }) {
   return (
     <div className="products-grid">
       {items.map((product) => (
-        <ProductCard product={product} key={product.name} onOrder={onOrder} Heading={heading} />
+        <ProductCard product={product} key={product.id} onOrder={onOrder} Heading={heading} />
       ))}
     </div>
   );
@@ -274,7 +275,7 @@ export function ProductPage({ product, onOrder }) {
         <div className="product-detail__body">
           <p className="page-lead">{product.detailIntro}</p>
           <ProductPrice product={product} />
-          <button className="button button--primary" type="button" onClick={() => onOrder(product)}>Заказать</button>
+          <ProductActions product={product} onOrder={onOrder} />
           <section className="product-detail__description"><h2>О товаре</h2><p>{product.detail}</p></section>
         </div>
       </article>

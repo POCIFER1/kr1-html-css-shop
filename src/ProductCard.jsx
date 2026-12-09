@@ -1,4 +1,5 @@
 import { calculateDiscount, formatPrice } from './product-pricing';
+import ProductActions from './ProductActions';
 
 const cardImageSizes = '(max-width: 448px) calc(100vw - 3.5rem), (max-width: 672px) calc(50vw - 3rem), (max-width: 896px) calc(50vw - 3.5rem), (max-width: 1328px) calc(33vw - 4.5rem), 23.5rem';
 
@@ -31,8 +32,7 @@ export default function ProductCard({ product, onOrder, Heading }) {
       <div className="product-card__body">
         <p>{product.description}</p>
         <ProductPrice product={product} />
-        <button className="button button--primary" type="button" aria-label={`Заказать: ${product.name}`}
-          onClick={() => onOrder(product)}>Заказать</button>
+        <ProductActions product={product} onOrder={onOrder} />
       </div>
     </article>
   );

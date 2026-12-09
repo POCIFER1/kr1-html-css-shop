@@ -4,7 +4,10 @@ import { phoneLink, phoneNumber } from './contact-details';
 import Footer from './Footer';
 import OrderDialog from './OrderDialog';
 import { AboutPage, CatalogPage, ContactsPage, HomePage, ProductPage } from './pages';
-import { tools } from './products';
+import { products, tools } from './products';
+import { ShopProvider, useShop } from './Shop';
+import ShopIcon from './ShopIcon';
+import { AccountPage, CartPage, FavoritesPage } from './ShopPages';
 import { logProductSummary } from './product-pricing';
 import drillLogo from '../images/brand-drill.svg';
 import '../css/style.css';
@@ -27,8 +30,16 @@ function Brand() {
 }
 
 function Header({ headerRef }) {
+  const { shop } = useShop();
   const links = [
     ['index', 'Главная'], ['catalog', 'Каталог'], ['about', 'О нас'], ['contacts', 'Контакты'],
+  ];
+  const favorites = products.filter(({ id }) => shop.favorites.includes(id)).length;
+  const cart = products.reduce((sum, { id }) => sum + (shop.cart[id] ?? 0), 0);
+  const shortcuts = [
+    { id: 'favorites', icon: 'heart', label: 'Избранное', count: favorites },
+    { id: 'cart', icon: 'cart', label: 'Корзина', count: cart },
+    { id: 'account', icon: 'account', label: 'Личный кабинет' },
   ];
 
   return (
@@ -43,9 +54,20 @@ function Header({ headerRef }) {
               href={id + '.html'} key={id} aria-current={page === id ? 'page' : undefined}>{label}</a>
           ))}
         </nav>
-        <div className="site-header__contacts">
-          <a className="site-header__phone" href={phoneLink}>{phoneNumber}</a>
-          <a className="button button--outline" href="contacts.html#feedback">Связаться</a>
+        <div className="site-header__tools">
+          <div className="site-header__contacts">
+            <a className="site-header__phone" href={phoneLink}>{phoneNumber}</a>
+            <a className="button button--outline" href="contacts.html#feedback">Связаться</a>
+          </div>
+          <nav className="shop-nav" aria-label="Покупки и профиль">
+            {shortcuts.map(({ id, icon, label, count }) => (
+              <a href={id + '.html'} key={id} aria-current={page === id ? 'page' : undefined}>
+                <ShopIcon name={icon} />
+                <span>{label}</span>
+                {count > 0 && <span className="shop-nav__count" key={count}>{count}</span>}
+              </a>
+            ))}
+          </nav>
         </div>
       </div>
     </header>
@@ -82,6 +104,7 @@ function BackToTop({ headerRef }) {
 }
 
 function App() {
+  const { shop } = useShop();
   const headerRef = useRef(null);
   const [order, setOrder] = useState(null);
   const [success, setSuccess] = useState(false);
@@ -96,12 +119,20 @@ function App() {
     setOrder({ product: selectedProduct });
   }
 
+  function openCartOrder(items, total) {
+    setSuccess(false);
+    setOrder({ items, total });
+  }
+
   const pages = {
     index: <HomePage onOrder={openOrder} />,
     catalog: <CatalogPage onOrder={openOrder} />,
     'vacuum-cleaners': <CatalogPage onOrder={openOrder} initialCategory="cleaning" />,
     contacts: <ContactsPage onOrder={openOrder} />,
     about: <AboutPage />,
+    favorites: <FavoritesPage onOrder={openOrder} />,
+    cart: <CartPage onCartOrder={openCartOrder} />,
+    account: <AccountPage />,
   };
 
   return (
@@ -118,9 +149,10 @@ function App() {
           <button type="button" className="icon-button" aria-label="Скрыть сообщение" onClick={() => setSuccess(false)}>×</button>
         </div>}
       </div>
-      {order && <OrderDialog order={order} onClose={() => setOrder(null)} onSuccess={() => setSuccess(true)} />}
+      {order && <OrderDialog order={order} profile={shop.profile}
+        onClose={() => setOrder(null)} onSuccess={() => setSuccess(true)} />}
     </>
   );
 }
 
-createRoot(document.getElementById('root')).render(<App />);
+createRoot(document.getElementById('root')).render(<ShopProvider><App /></ShopProvider>);
