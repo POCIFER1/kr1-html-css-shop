@@ -49,6 +49,20 @@ npm run dev
 - `images/garden-trimmer.jpg` — black and muted brass-yellow cordless garden grass string trimmer, full length diagonal from lower left to upper right, including shaft and cutting head.
 - `images/drill-bits.jpg` — open compact matte black drill bit case with a neatly arranged set of silver twist drill bits and driver bits, viewed in three-quarter perspective.
 
+## Портреты авторов отзывов
+
+Созданы встроенным ImageGen. Промпт для каждого портрета:
+
+> Generate a square 1:1 realistic editorial headshot of a [subject]. Fictional customer avatar for a Russian hardware shop prototype. Face centered, shoulders visible, generous blank border for circular crop, soft window light, warm light-gray seamless workshop-inspired background, believable natural skin texture. No accessories, no text, no logo.
+
+- `images/review-alexey.jpg` — fictional 38-year-old man with short brown hair and light stubble, charcoal overshirt.
+- `images/review-elena.jpg` — fictional 34-year-old woman with shoulder-length dark brown hair, natural smile, dark olive sweater.
+- `images/review-dmitry.jpg` — fictional 49-year-old man with cropped salt-and-pepper hair and dark green work jacket.
+
+## Примеры на Go
+
+`go-examples/pricing.go` содержит расчёт процента скидки и стоимости одной позиции в корзине. Это отдельные функции, интерфейс React использует свою логику.
+
 ## Автор
 
 Перьков Иван Владимирович, группа ЭФБО-02-25.

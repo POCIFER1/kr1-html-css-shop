@@ -8,12 +8,16 @@ import { products, tools } from './products';
 import { ShopProvider, useShop } from './Shop';
 import ShopIcon from './ShopIcon';
 import { AccountPage, CartPage, FavoritesPage } from './ShopPages';
+import SearchPage from './SearchPage';
+import { readSearchQuery } from './site-search';
+import useCardEntrance from './useCardEntrance';
 import { logProductSummary } from './product-pricing';
 import drillLogo from '../images/brand-drill.svg';
 import '../css/style.css';
 
 const page = document.getElementById('root').dataset.page;
 const product = tools.find((item) => item.page === page + '.html');
+const searchQuery = page === 'search' ? readSearchQuery(window.location.search) : '';
 
 if (product || page === 'index') logProductSummary(product ?? tools[0]);
 
@@ -69,6 +73,12 @@ function Header({ headerRef }) {
             ))}
           </nav>
         </div>
+        <form className="site-search" role="search" aria-label="Поиск по сайту" action="search.html" method="get">
+          <label className="visually-hidden" htmlFor="site-search-query">Поиск по сайту</label>
+          <input id="site-search-query" type="search" name="q" maxLength={100} required
+            placeholder="Найти товар или раздел" defaultValue={searchQuery} />
+          <button className="button button--outline" type="submit">Найти</button>
+        </form>
       </div>
     </header>
   );
@@ -106,8 +116,10 @@ function BackToTop({ headerRef }) {
 function App() {
   const { shop } = useShop();
   const headerRef = useRef(null);
+  const mainRef = useRef(null);
   const [order, setOrder] = useState(null);
   const [success, setSuccess] = useState(false);
+  useCardEntrance(mainRef);
 
   useLayoutEffect(() => {
     const id = window.location.hash.slice(1);
@@ -133,12 +145,13 @@ function App() {
     favorites: <FavoritesPage onOrder={openOrder} />,
     cart: <CartPage onCartOrder={openCartOrder} />,
     account: <AccountPage />,
+    search: <SearchPage query={searchQuery} onOrder={openOrder} />,
   };
 
   return (
     <>
       <Header headerRef={headerRef} />
-      <main id="main" tabIndex={-1}>
+      <main id="main" ref={mainRef} tabIndex={-1}>
         {product ? <ProductPage product={product} onOrder={openOrder} /> : pages[page]}
       </main>
       <Footer brand={<Brand />} />

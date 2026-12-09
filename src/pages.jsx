@@ -12,8 +12,11 @@ import heroMedium from '../images/golden-drill-hero-960.jpg';
 import workshopPhoto from '../images/workshop-hero.jpg';
 import workshopSmall from '../images/workshop-hero-480.jpg';
 import workshopMedium from '../images/workshop-hero-960.jpg';
+import alexeyPortrait from '../images/review-alexey.jpg';
+import elenaPortrait from '../images/review-elena.jpg';
+import dmitryPortrait from '../images/review-dmitry.jpg';
 
-const categories = [
+export const categories = [
   { value: 'all', label: 'Все товары' },
   { value: 'power', label: 'Электроинструменты' },
   { value: 'garden', label: 'Садовая техника' },
@@ -24,19 +27,22 @@ const categories = [
 const reviews = [
   {
     name: 'Алексей Морозов',
-    initials: 'АМ',
+    portrait: alexeyPortrait,
+    portraitAlt: 'Сгенерированный портрет мужчины с короткими тёмными волосами и щетиной',
     product: 'Дрель',
     quote: 'Сверлил отверстия под полки. Дрель удобно лежит в руке, а на малых оборотах легко начать отверстие точно по разметке.',
   },
   {
     name: 'Елена Волкова',
-    initials: 'ЕВ',
+    portrait: elenaPortrait,
+    portraitAlt: 'Сгенерированный портрет женщины с тёмными волосами до плеч',
     product: 'Шуруповёрт',
     quote: 'Собрала комод и два стеллажа. Удобно менять направление вращения, особенно когда приходится поправить крепёж.',
   },
   {
     name: 'Дмитрий Соколов',
-    initials: 'ДС',
+    portrait: dmitryPortrait,
+    portraitAlt: 'Сгенерированный портрет мужчины с короткими седыми волосами',
     product: 'Садовый триммер',
     quote: 'Подровнял траву вдоль дорожки и вокруг деревьев, куда газонокосилка не достаёт.',
   },
@@ -52,7 +58,7 @@ function Breadcrumbs({ current, parent }) {
   );
 }
 
-function ProductGrid({ items, onOrder, heading = 'h3' }) {
+export function ProductGrid({ items, onOrder, heading = 'h3' }) {
   return (
     <div className="products-grid">
       {items.map((product) => (
@@ -226,12 +232,14 @@ function Reviews() {
   return (
     <section className="about-reviews" aria-labelledby="reviews-title">
       <h2 id="reviews-title">Отзывы</h2>
+      <p className="about-reviews__note">Отзывы и их авторы вымышлены. Портреты сгенерированы.</p>
       <div className="about-reviews__grid">
-        {reviews.map(({ name, initials, product, quote }) => (
+        {reviews.map(({ name, portrait, portraitAlt, product, quote }) => (
           <figure className="about-reviews__item" key={name}>
             <blockquote><p>«{quote}»</p></blockquote>
             <figcaption>
-              <span className="about-reviews__avatar" aria-hidden="true">{initials}</span>
+              <img className="about-reviews__avatar" src={portrait} alt={portraitAlt}
+                width="56" height="56" loading="lazy" />
               <span><strong>{name}</strong><span>{product}</span></span>
             </figcaption>
           </figure>
@@ -258,6 +266,17 @@ export function AboutPage() {
           sizes="(max-width: 672px) calc(100vw - 2rem), (max-width: 1328px) calc(55vw - 1.65rem), 44rem"
           alt="Чёрно-оранжевая аккумуляторная дрель и свёрла на верстаке" />
       </section>
+      <section className="about-guide" aria-labelledby="about-guide-title">
+        <div>
+          <h2 id="about-guide-title">Как подобрать инструмент</h2>
+          <p>Начните с задачи и материала. Один и тот же инструмент может потребовать разной оснастки для дерева, металла или крепежа.</p>
+        </div>
+        <ul>
+          <li><h3>Сравните варианты</h3><p>Выберите категорию и откройте таблицу цен в каталоге.</p><a href="catalog.html">Открыть каталог</a></li>
+          <li><h3>Проверьте оснастку</h3><p>Подберите свёрла и биты под материал и крепёж.</p><a href="catalog.html?category=accessories">Посмотреть оснастку</a></li>
+          <li><h3>Уточните детали</h3><p>Сформулируйте вопрос о товаре, совместимости или доставке.</p><a href="contacts.html#feedback">Перейти к обратной связи</a></li>
+        </ul>
+      </section>
       <Reviews />
     </div>
   );
@@ -273,6 +292,7 @@ export function ProductPage({ product, onOrder }) {
           <img crossOrigin="anonymous" src={product.image} alt={product.imageAlt} width="612" height="612" />
         </div>
         <div className="product-detail__body">
+          {product.brand && <p className="product-brand">Марка {product.brand}</p>}
           <p className="page-lead">{product.detailIntro}</p>
           <ProductPrice product={product} />
           <ProductActions product={product} onOrder={onOrder} />

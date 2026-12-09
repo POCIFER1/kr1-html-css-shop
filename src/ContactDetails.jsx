@@ -31,9 +31,12 @@ export default function ContactDetails() {
   return (
     <div className="contact-details">
       <address className="contact-details__links">
-        <a href="mailto:hello@example.com">
-          <ContactIcon><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></ContactIcon>
-          hello@example.com
+        <a href={mapsLink} target="_blank" rel="noopener noreferrer">
+          <ContactIcon>
+            <path d="M19 10c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z" />
+            <circle cx="12" cy="10" r="2.5" />
+          </ContactIcon>
+          {address}
         </a>
         <a href={phoneLink}>
           <ContactIcon><path d="M7 3H4.5A1.5 1.5 0 0 0 3 4.6 17.5 17.5 0 0 0 19.4 21a1.5 1.5 0 0 0 1.6-1.5V17l-5-2-1.5 2a12 12 0 0 1-7.5-7.5L9 8 7 3Z" /></ContactIcon>
@@ -43,12 +46,9 @@ export default function ContactDetails() {
           <ContactIcon><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></ContactIcon>
           Звонки: пн–пт, 10:00–19:00 МСК
         </a>
-        <a href={mapsLink} target="_blank" rel="noopener noreferrer">
-          <ContactIcon>
-            <path d="M19 10c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z" />
-            <circle cx="12" cy="10" r="2.5" />
-          </ContactIcon>
-          {address}
+        <a href="mailto:hello@example.com">
+          <ContactIcon><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></ContactIcon>
+          hello@example.com
         </a>
       </address>
       <div className="contact-details__socials" role="group" aria-label="Социальные сети">
