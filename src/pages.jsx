@@ -2,6 +2,7 @@ import { useState } from 'react';
 import ContactDetails from './ContactDetails';
 import ProductCard, { ProductPrice } from './ProductCard';
 import ProductActions from './ProductActions';
+import ToolFinder from './ToolFinder';
 import { faq } from './home-content';
 import { address, mapWidget } from './contact-details';
 import { products, tools } from './products';
@@ -86,7 +87,10 @@ export function HomePage({ onOrder }) {
         <div className="hero__content">
           <h1>Инструменты для любых задач</h1>
           <p>Для ремонта, мастерской и ухода за домом.</p>
-          <a className="button button--primary" href="catalog.html">Смотреть каталог</a>
+          <div className="feature-actions">
+            <a className="button button--primary" href="catalog.html">Смотреть каталог</a>
+            <a className="button button--outline" href="#tool-finder">Подобрать инструмент</a>
+          </div>
         </div>
         <div className="hero__media">
           <img src={heroPhoto} alt="Чёрно-жёлтая аккумуляторная дрель на тёмном верстаке"
@@ -104,6 +108,8 @@ export function HomePage({ onOrder }) {
           ))}
         </nav>
       </section>
+
+      <ToolFinder onOrder={onOrder} />
 
       <section className="container section" id="popular">
         <div className="section-heading">

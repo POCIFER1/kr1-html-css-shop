@@ -9,6 +9,9 @@ export default function Footer({ brand }) {
           <h2 className="site-footer__title" id="footer-nav-title">Разделы</h2>
           <a href="index.html">Главная</a>
           <a href="catalog.html">Каталог</a>
+          <a href="services.html">Услуги</a>
+          <a href="loyalty.html">Программа лояльности</a>
+          <a href="index.html#tool-finder">Подбор инструмента</a>
           <a href="about.html">О нас</a>
           <a href="contacts.html#faq">Вопросы и ответы</a>
         </nav>
