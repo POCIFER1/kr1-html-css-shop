@@ -5,6 +5,9 @@ import { createSearchMatcher } from './site-search';
 const sections = [
   { title: 'Главная', href: 'index.html', description: 'Популярные товары, категории и видео работы дрели.' },
   { title: 'Каталог', href: 'catalog.html', description: 'Ассортимент, фильтры и сравнение цен.' },
+  { title: 'Услуги', href: 'services.html', description: 'Консультация, помощь с первым запуском и гарантийным обращением.' },
+  { title: 'Программа лояльности', href: 'loyalty.html', description: 'Условия участия и расчёт бонусных баллов.' },
+  { title: 'Подбор инструмента по задаче', href: 'index.html#tool-finder', description: 'Рекомендации по виду работы и бюджету.' },
   { title: 'О нас', href: 'about.html', description: 'Информация о магазине и отзывы.' },
   { title: 'Контакты', href: 'contacts.html', description: 'Телефон, почта, адрес и Яндекс Карты.' },
   { title: 'Обратная связь', href: 'contacts.html#feedback', description: 'Форма для вопросов о товаре, заказе или доставке.' },

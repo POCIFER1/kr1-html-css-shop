@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { phoneLink, phoneNumber } from './contact-details';
 import Footer from './Footer';
+import { LoyaltyPage, ServicesPage } from './FeaturePages';
 import OrderDialog from './OrderDialog';
 import { AboutPage, CatalogPage, ContactsPage, HomePage, ProductPage } from './pages';
 import { products, tools } from './products';
@@ -9,6 +10,7 @@ import { ShopProvider, useShop } from './Shop';
 import ShopIcon from './ShopIcon';
 import { AccountPage, CartPage, FavoritesPage } from './ShopPages';
 import SearchPage from './SearchPage';
+import ThemeToggle from './ThemeToggle';
 import { readSearchQuery } from './site-search';
 import useCardEntrance from './useCardEntrance';
 import { logProductSummary } from './product-pricing';
@@ -36,7 +38,8 @@ function Brand() {
 function Header({ headerRef }) {
   const { shop } = useShop();
   const links = [
-    ['index', 'Главная'], ['catalog', 'Каталог'], ['about', 'О нас'], ['contacts', 'Контакты'],
+    ['index', 'Главная'], ['catalog', 'Каталог'], ['services', 'Услуги'],
+    ['loyalty', 'Лояльность'], ['about', 'О нас'], ['contacts', 'Контакты'],
   ];
   const favorites = products.filter(({ id }) => shop.favorites.includes(id)).length;
   const cart = products.reduce((sum, { id }) => sum + (shop.cart[id] ?? 0), 0);
@@ -62,6 +65,7 @@ function Header({ headerRef }) {
           <div className="site-header__contacts">
             <a className="site-header__phone" href={phoneLink}>{phoneNumber}</a>
             <a className="button button--outline" href="contacts.html#feedback">Связаться</a>
+            <ThemeToggle />
           </div>
           <nav className="shop-nav" aria-label="Покупки и профиль">
             {shortcuts.map(({ id, icon, label, count }) => (
@@ -136,11 +140,18 @@ function App() {
     setOrder({ items, total });
   }
 
+  function openService(service) {
+    setSuccess(false);
+    setOrder({ service });
+  }
+
   const pages = {
     index: <HomePage onOrder={openOrder} />,
     catalog: <CatalogPage onOrder={openOrder} />,
     'vacuum-cleaners': <CatalogPage onOrder={openOrder} initialCategory="cleaning" />,
     contacts: <ContactsPage onOrder={openOrder} />,
+    services: <ServicesPage onService={openService} />,
+    loyalty: <LoyaltyPage />,
     about: <AboutPage />,
     favorites: <FavoritesPage onOrder={openOrder} />,
     cart: <CartPage onCartOrder={openCartOrder} />,

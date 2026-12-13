@@ -32,8 +32,9 @@ export default function OrderDialog({ order, profile, onClose, onSuccess }) {
   return (
     <dialog className="order-dialog" ref={dialogRef} onClose={onClose}
       aria-labelledby="order-dialog-title">
-      <h2 className="order-dialog__title" id="order-dialog-title">Оформление заявки</h2>
+      <h2 className="order-dialog__title" id="order-dialog-title">{order.service ? 'Заявка на услугу' : 'Оформление заявки'}</h2>
       <p className="order-dialog__note">Форма проверяет данные в браузере. Онлайн-отправка пока недоступна.</p>
+      {order.service && <p className="shop-order-summary"><strong>{order.service}</strong></p>}
       {product && (
         <div className="order-dialog__product">
           <img className="order-dialog__product-image" crossOrigin="anonymous" src={product.smallImage ?? product.image}
@@ -82,15 +83,17 @@ export default function OrderDialog({ order, profile, onClose, onSuccess }) {
           <input className="order-form__input" id="order-date" name="date" type="date" />
         </div>
 
-        <div className="order-form__field">
-          <label className="order-form__label" htmlFor="order-topic">Тема заявки</label>
-          <select className="order-form__select" id="order-topic" name="topic" defaultValue={order.items ? 'product' : ''} required>
-            <option value="">Выберите тему</option>
-            <option value="product">Заказ товара</option>
-            <option value="consultation">Консультация</option>
-            <option value="delivery">Доставка</option>
-          </select>
-        </div>
+        {order.service ? <input type="hidden" name="topic" value={order.service} /> : (
+          <div className="order-form__field">
+            <label className="order-form__label" htmlFor="order-topic">Тема заявки</label>
+            <select className="order-form__select" id="order-topic" name="topic" defaultValue={order.items ? 'product' : ''} required>
+              <option value="">Выберите тему</option>
+              <option value="product">Заказ товара</option>
+              <option value="consultation">Консультация</option>
+              <option value="delivery">Доставка</option>
+            </select>
+          </div>
+        )}
 
         <div className="order-form__field">
           <label className="order-form__label" htmlFor="order-comment">Комментарий</label>

@@ -4,6 +4,7 @@ import { products } from './products';
 import { formatPrice } from './product-pricing';
 import { useShop } from './Shop';
 import { maxQuantity } from './shop-state';
+import { estimateLoyalty, welcomePoints } from './loyalty';
 
 function ShopPage({ title, children }) {
   return (
@@ -45,6 +46,7 @@ export function CartPage({ onCartOrder }) {
   const items = products.filter(({ id }) => shop.cart[id])
     .map((product) => ({ product, quantity: shop.cart[product.id] }));
   const total = items.reduce((sum, { product, quantity }) => sum + product.price * quantity, 0);
+  const loyalty = estimateLoyalty(total);
 
   return (
     <ShopPage title="Корзина">
@@ -75,6 +77,10 @@ export function CartPage({ onCartOrder }) {
           <aside className="shop-panel shop-cart__summary">
             <h2>Итого</h2>
             <p className="shop-cart__total" aria-live="polite">{formatPrice(total)}</p>
+            {shop.loyaltyMember && (
+              <p aria-live="polite">По демопрограмме можно списать {loyalty.redemption} баллов и получить {loyalty.earned} баллов.</p>
+            )}
+            <a className="text-link" href="loyalty.html">Программа лояльности</a>
             <button type="button" className="button button--primary"
               onClick={() => onCartOrder(items, total)}>Подготовить заявку</button>
             <a className="text-link" href="catalog.html">Продолжить покупки</a>
@@ -117,6 +123,8 @@ export function AccountPage() {
           <h2>Мои покупки</h2>
           <a className="text-link" href="favorites.html">Избранное</a>
           <a className="text-link" href="cart.html">Корзина</a>
+          <a className="text-link" href="loyalty.html">Программа лояльности</a>
+          {shop.loyaltyMember && <p>Демобаланс: {welcomePoints} баллов</p>}
         </nav>
       </div>
     </ShopPage>

@@ -15,6 +15,7 @@ export function parseShop(raw) {
     cart: Object.fromEntries(Object.entries(data?.cart ?? {}).filter(
       ([, quantity]) => Number.isInteger(quantity) && quantity > 0 && quantity <= maxQuantity
     )),
+    loyaltyMember: data?.loyaltyMember === true,
     profile: {
       name: typeof data?.profile?.name === 'string' ? data.profile.name : 'Иван Перьков',
       email: typeof data?.profile?.email === 'string' ? data.profile.email : '',
@@ -45,6 +46,8 @@ export function changeShop(state, action) {
     }
     case 'profile':
       return { ...state, profile: action.profile };
+    case 'join-loyalty':
+      return { ...state, loyaltyMember: true };
     default:
       return state;
   }
